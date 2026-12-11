@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravel Calculator: Tons and Cubic Yards for Any Area</title>
+<meta name="description" content="Find how many tons, cubic yards or bags of gravel you need for a driveway, path or base, with extra for compaction and a cost estimate.">
+<link rel="canonical" href="https://calc.kradexo.com/gravel-calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Home Project Calculators by Kradexo">
+<meta property="og:title" content="Gravel Calculator: Tons and Cubic Yards for Any Area">
+<meta property="og:description" content="Find how many tons, cubic yards or bags of gravel you need for a driveway, path or base, with extra for compaction and a cost estimate.">
+<meta property="og:url" content="https://calc.kradexo.com/gravel-calculator">
+<meta property="og:image" content="https://calc.kradexo.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--soft:#55627a;--line:#dde3ec;--accent:#1d5fd6;--accent-ink:#fff;--result:#eef4ff;--warn:#fff4d6;--warn-ink:#6b4a00;--d1:#cfe0ff;--d2:#9dbdf5;--d3:#6f97dd}@media (prefers-color-scheme:dark){:root{--bg:#0a0f1a;--card:#121a2a;--ink:#dbe5f6;--soft:#99a8c4;--line:#26324a;--accent:#6ea0ff;--accent-ink:#071022;--result:#15233f;--warn:#33280a;--warn-ink:#ffe3a1;--d1:#26406e;--d2:#32548f;--d3:#4a74b8}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:var(--accent)}header,main,footer{max-width:960px;margin:0 auto;padding:0 16px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}.logo{font-weight:800;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}header nav a{margin-left:14px;text-decoration:none;color:var(--soft)}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;margin:.4em 0 .2em}h2{font-size:1.25rem;margin:2em 0 .5em}h3{font-size:1.02rem;margin:1.2em 0 .2em}.lead{color:var(--soft);margin:0 0 18px}.tool{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.field[hidden]{display:none}.field:has(select[name=shape],select[name=block],select[name=rails],select[name=material],select[name=waste]){grid-column:1/-1}label{font-size:.85rem;color:var(--soft);line-height:1.3}input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0;min-height:42px}.unit{display:flex;gap:4px}.unit select{width:68px;flex:none;padding:8px 4px}details{grid-column:1/-1}summary{cursor:pointer;color:var(--accent);font-weight:600}.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.hint{grid-column:1/-1;font-size:.8rem;color:var(--soft);margin:0}#result{background:var(--result)}#headline{font-size:1.7rem;font-weight:800;line-height:1.25;margin:0}#sub{color:var(--soft);margin:4px 0 10px;font-size:.92rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}#result th{font-weight:500}#result td{font-weight:700;text-align:right;max-width:190px;min-width:96px}th small{display:block;color:var(--soft);font-weight:400}#cost{margin:12px 0 0}#warn{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:10px;margin:12px 0 0;font-size:.9rem}.actions{display:flex;gap:8px;margin-top:12px}button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--accent);color:var(--accent-ink);font-weight:600}#diagram{margin:16px 0 0}svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}svg .top{fill:var(--d1);stroke:var(--ink);stroke-width:1.2}svg .face{fill:var(--d2);stroke:var(--ink);stroke-width:1.2}svg .side{fill:var(--d3);stroke:var(--ink);stroke-width:1.2}svg .grid{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}svg .dim{fill:none;stroke:var(--accent);stroke-width:1.5}svg text{fill:var(--ink);font:13px system-ui,sans-serif}.scroll{overflow-x:auto}.cards{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.cards a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700}.cards span{display:block;font-weight:400;color:var(--soft);font-size:.9rem}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;padding-bottom:30px;color:var(--soft);font-size:.9rem}@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}@media print{header nav,.no-print,footer{display:none}.tool{display:block}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Gravel Calculator","url":"https://calc.kradexo.com/gravel-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kradexo","url":"https://kradexo.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://calc.kradexo.com/"},{"@type":"ListItem","position":2,"name":"Gravel Calculator","item":"https://calc.kradexo.com/gravel-calculator"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">Project<span>Calc</span></a>
+<nav aria-label="Main"><a href="/">All calculators</a><a href="/about">About</a></nav>
+</header>
+<main>
+<h1>Gravel Calculator</h1>
+<p class="lead">Get tons for a bulk order and bag counts for a small job from one set of measurements.</p>
+<div class="tool">
+<section class="panel" aria-label="Your measurements">
+<form data-calc="gravel">
+<div class="field"><label for="f-length">Length</label><span class="unit"><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="40"><select name="lengthUnit" aria-label="Unit for Length"><option selected>ft</option><option>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-width">Width</label><span class="unit"><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="10"><select name="widthUnit" aria-label="Unit for Width"><option selected>ft</option><option>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-depth">Depth</label><span class="unit"><input id="f-depth" name="depth" type="number" inputmode="decimal" step="any" min="0" value="4"><select name="depthUnit" aria-label="Unit for Depth"><option>ft</option><option selected>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-material">Material</label><select id="f-material" name="material"><option value="1.4" selected>Crushed gravel / #57 stone</option><option value="1.35">Pea gravel</option><option value="1.5">Crusher run / paver base</option></select></div>
+<div class="field"><label for="f-waste">Extra for waste (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="10"></div>
+<details><summary>Change prices</summary><div class="prices">
+<div class="field"><label for="f-tonPrice">Price per ton, bulk ($)</label><input id="f-tonPrice" name="tonPrice" type="number" inputmode="decimal" step="any" min="0" value="45"></div>
+<div class="field"><label for="f-bagPrice">Price per 0.5 cu ft bag ($)</label><input id="f-bagPrice" name="bagPrice" type="number" inputmode="decimal" step="any" min="0" value="5"></div>
+<p class="hint">The prices filled in are examples only. Type the prices from your local store.</p>
+</div></details>
+</form>
+</section>
+<section class="panel" id="result" aria-live="polite">
+<p id="headline">7.6 tons</p>
+<p id="sub">5.43 cubic yards (4.15 m³) including 10% extra, at about 1.4 tons per cubic yard.</p>
+<h2 style="margin:0;font-size:1rem">Shopping list</h2>
+<table><tbody id="list"><tr><th scope="row">Bulk gravel<small>5.43 cu yd</small></th><td>7.6 tons</td></tr><tr><th scope="row">or 0.5 cu ft bags<small>about 50 lb each</small></th><td>294</td></tr><tr><th scope="row">Landscape fabric<small>10% overlap</small></th><td>440 sq ft</td></tr></tbody></table>
+<p id="cost">Estimated cost at the prices in the form: <b>$342 bulk (before delivery) · $1,470 in bags</b></p>
+<p id="warn" hidden></p>
+<div class="actions no-print"><button type="button" id="copy">Copy list</button><button type="button" id="print">Print</button></div>
+</section>
+</div>
+<figure id="diagram"><svg viewBox="0 0 360 220" role="img" aria-label="Block measuring 40 ft long, 10 ft wide and 4 in deep" xmlns="http://www.w3.org/2000/svg"><path class="top" d="M40 80L120 35h200l-80 45z"/><path class="face" d="M40 80h200v45H40z"/><path class="side" d="M240 80l80-45v45l-80 45z"/><path class="dim" d="M40 145L240 145M40 141v8M240 141v8"/><text x="140" y="165" text-anchor="middle">Length 40 ft</text><path class="dim" d="M258 136L330 96M258 132v8M330 92v8"/><text x="278" y="150" text-anchor="start">Width 10 ft</text><path class="dim" d="M22 80L22 125M18 80h8M18 125h8"/><text x="30" y="188" text-anchor="start">Depth 4 in</text></svg></figure>
+<h2>How to measure</h2>
+<ol><li>Measure length and width of the area. Split odd shapes into rectangles and add the results.</li><li>Pick the depth you want after compaction. 2 in is typical for a decorative layer, 4 in or more for a base or walkway.</li><li>Choose the material, because weight per yard differs.</li><li>Ask your supplier for their tons-per-yard figure. Wet stone weighs more.</li></ol>
+<h2>The formula</h2>
+<p>Cubic yards = length (ft) x width (ft) x depth (ft) ÷ 27. Tons = cubic yards x about 1.35 to 1.5, depending on the stone.</p>
+<h2>Gravel for common areas (4 in deep, 10% extra)</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Size</th><th scope="col">Tons</th><th scope="col">0.5 cu ft bags</th></tr></thead><tbody><tr><th scope="row"><a href="/gravel-calculator?length=10&amp;width=10" rel="nofollow">10 x 10 ft</a></th><td>1.9</td><td>74</td></tr><tr><th scope="row"><a href="/gravel-calculator?length=3&amp;width=50" rel="nofollow">3 x 50 ft</a></th><td>2.85</td><td>110</td></tr><tr><th scope="row"><a href="/gravel-calculator?length=10&amp;width=20" rel="nofollow">10 x 20 ft</a></th><td>3.8</td><td>147</td></tr><tr><th scope="row"><a href="/gravel-calculator?length=10&amp;width=40" rel="nofollow">10 x 40 ft</a></th><td>7.6</td><td>294</td></tr><tr><th scope="row"><a href="/gravel-calculator?length=12&amp;width=50" rel="nofollow">12 x 50 ft</a></th><td>11.41</td><td>440</td></tr><tr><th scope="row"><a href="/gravel-calculator?length=20&amp;width=20" rel="nofollow">20 x 20 ft</a></th><td>7.6</td><td>294</td></tr></tbody></table></div>
+<h2>Questions and answers</h2>
+<h3>How much area does one ton of gravel cover?</h3><p>At 1.4 tons per cubic yard, one ton is about 19 cu ft. That covers roughly 115 sq ft at 2 in deep or 58 sq ft at 4 in deep.</p>
+<h3>How deep should a gravel driveway be?</h3><p>A new driveway is often built in layers totalling 8 to 12 in, with larger stone below and finer stone on top. Run the calculator once for each layer.</p>
+<h3>Are bags or bulk cheaper?</h3><p>Bags are handy for small beds. Beyond roughly a cubic yard, bulk delivery usually costs less, but add the delivery fee before you compare.</p>
+<h3>Do I need landscape fabric?</h3><p>Fabric keeps stone from sinking into soft soil and slows weeds. It is optional under a base on firm ground.</p>
+<div class="no-print"><h2>Related calculators</h2>
+<ul class="cards"><li><a href="/concrete-calculator">Concrete calculator<span>Yards and bags for slabs, footings and post holes</span></a></li><li><a href="/paver-calculator">Pavers calculator<span>Pavers, base gravel, sand and edging for a patio</span></a></li><li><a href="/mulch-calculator">Mulch calculator<span>Bags or cubic yards for beds and tree rings</span></a></li></ul></div>
+</main>
+<footer>
+<p>Home Project Calculators by <a href="https://kradexo.com/">Kradexo</a>. Results are estimates: check product labels and local building rules before you buy or build.</p>
+<p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://kradexo.com/contact">Contact</a></p>
+</footer>
+<script type="module" src="/app.js?v=ffb30890"></script>
+</body>
+</html>

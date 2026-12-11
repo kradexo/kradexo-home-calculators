@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fence Calculator: Posts, Pickets, Concrete and Cost</title>
+<meta name="description" content="Estimate posts, rails, pickets and concrete bags for a wood fence with gates, and see a material cost estimate from your own prices.">
+<link rel="canonical" href="https://calc.kradexo.com/fence-calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Home Project Calculators by Kradexo">
+<meta property="og:title" content="Fence Calculator: Posts, Pickets, Concrete and Cost">
+<meta property="og:description" content="Estimate posts, rails, pickets and concrete bags for a wood fence with gates, and see a material cost estimate from your own prices.">
+<meta property="og:url" content="https://calc.kradexo.com/fence-calculator">
+<meta property="og:image" content="https://calc.kradexo.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--soft:#55627a;--line:#dde3ec;--accent:#1d5fd6;--accent-ink:#fff;--result:#eef4ff;--warn:#fff4d6;--warn-ink:#6b4a00;--d1:#cfe0ff;--d2:#9dbdf5;--d3:#6f97dd}@media (prefers-color-scheme:dark){:root{--bg:#0a0f1a;--card:#121a2a;--ink:#dbe5f6;--soft:#99a8c4;--line:#26324a;--accent:#6ea0ff;--accent-ink:#071022;--result:#15233f;--warn:#33280a;--warn-ink:#ffe3a1;--d1:#26406e;--d2:#32548f;--d3:#4a74b8}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:var(--accent)}header,main,footer{max-width:960px;margin:0 auto;padding:0 16px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}.logo{font-weight:800;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}header nav a{margin-left:14px;text-decoration:none;color:var(--soft)}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;margin:.4em 0 .2em}h2{font-size:1.25rem;margin:2em 0 .5em}h3{font-size:1.02rem;margin:1.2em 0 .2em}.lead{color:var(--soft);margin:0 0 18px}.tool{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.field[hidden]{display:none}.field:has(select[name=shape],select[name=block],select[name=rails],select[name=material],select[name=waste]){grid-column:1/-1}label{font-size:.85rem;color:var(--soft);line-height:1.3}input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0;min-height:42px}.unit{display:flex;gap:4px}.unit select{width:68px;flex:none;padding:8px 4px}details{grid-column:1/-1}summary{cursor:pointer;color:var(--accent);font-weight:600}.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.hint{grid-column:1/-1;font-size:.8rem;color:var(--soft);margin:0}#result{background:var(--result)}#headline{font-size:1.7rem;font-weight:800;line-height:1.25;margin:0}#sub{color:var(--soft);margin:4px 0 10px;font-size:.92rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}#result th{font-weight:500}#result td{font-weight:700;text-align:right;max-width:190px;min-width:96px}th small{display:block;color:var(--soft);font-weight:400}#cost{margin:12px 0 0}#warn{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:10px;margin:12px 0 0;font-size:.9rem}.actions{display:flex;gap:8px;margin-top:12px}button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--accent);color:var(--accent-ink);font-weight:600}#diagram{margin:16px 0 0}svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}svg .top{fill:var(--d1);stroke:var(--ink);stroke-width:1.2}svg .face{fill:var(--d2);stroke:var(--ink);stroke-width:1.2}svg .side{fill:var(--d3);stroke:var(--ink);stroke-width:1.2}svg .grid{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}svg .dim{fill:none;stroke:var(--accent);stroke-width:1.5}svg text{fill:var(--ink);font:13px system-ui,sans-serif}.scroll{overflow-x:auto}.cards{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.cards a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700}.cards span{display:block;font-weight:400;color:var(--soft);font-size:.9rem}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;padding-bottom:30px;color:var(--soft);font-size:.9rem}@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}@media print{header nav,.no-print,footer{display:none}.tool{display:block}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fence Calculator","url":"https://calc.kradexo.com/fence-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kradexo","url":"https://kradexo.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://calc.kradexo.com/"},{"@type":"ListItem","position":2,"name":"Fence Calculator","item":"https://calc.kradexo.com/fence-calculator"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">Project<span>Calc</span></a>
+<nav aria-label="Main"><a href="/">All calculators</a><a href="/about">About</a></nav>
+</header>
+<main>
+<h1>Fence Calculator</h1>
+<p class="lead">Turn your fence length into a material list for a wood picket or privacy fence.</p>
+<div class="tool">
+<section class="panel" aria-label="Your measurements">
+<form data-calc="fence">
+<div class="field"><label for="f-run">Total fence length</label><span class="unit"><input id="f-run" name="run" type="number" inputmode="decimal" step="any" min="0" value="100"><select name="runUnit" aria-label="Unit for Total fence length"><option selected>ft</option><option>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-height">Fence height</label><select id="f-height" name="height"><option value="4">4 ft</option><option value="6" selected>6 ft</option><option value="8">8 ft</option></select></div>
+<div class="field"><label for="f-spacing">Post spacing</label><span class="unit"><input id="f-spacing" name="spacing" type="number" inputmode="decimal" step="any" min="0" value="8"><select name="spacingUnit" aria-label="Unit for Post spacing"><option selected>ft</option><option>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-picket">Picket width</label><span class="unit"><input id="f-picket" name="picket" type="number" inputmode="decimal" step="any" min="0" value="5.5"><select name="picketUnit" aria-label="Unit for Picket width"><option>ft</option><option selected>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-gap">Gap between pickets</label><span class="unit"><input id="f-gap" name="gap" type="number" inputmode="decimal" step="any" min="0" value="0"><select name="gapUnit" aria-label="Unit for Gap between pickets"><option>ft</option><option selected>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-gates">Number of gates</label><input id="f-gates" name="gates" type="number" inputmode="decimal" step="any" min="0" value="1"></div>
+<div class="field"><label for="f-gateWidth">Gate width</label><span class="unit"><input id="f-gateWidth" name="gateWidth" type="number" inputmode="decimal" step="any" min="0" value="4"><select name="gateWidthUnit" aria-label="Unit for Gate width"><option selected>ft</option><option>in</option><option>m</option><option>cm</option></select></span></div>
+<div class="field"><label for="f-waste">Extra for waste (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="5"></div>
+<details><summary>Change prices</summary><div class="prices">
+<div class="field"><label for="f-postPrice">Price per post ($)</label><input id="f-postPrice" name="postPrice" type="number" inputmode="decimal" step="any" min="0" value="15"></div>
+<div class="field"><label for="f-railPrice">Price per rail ($)</label><input id="f-railPrice" name="railPrice" type="number" inputmode="decimal" step="any" min="0" value="7"></div>
+<div class="field"><label for="f-picketPrice">Price per picket ($)</label><input id="f-picketPrice" name="picketPrice" type="number" inputmode="decimal" step="any" min="0" value="3"></div>
+<div class="field"><label for="f-bagPrice">Price per 50 lb bag ($)</label><input id="f-bagPrice" name="bagPrice" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
+<p class="hint">The prices filled in are examples only. Type the prices from your local store.</p>
+</div></details>
+</form>
+</section>
+<section class="panel" id="result" aria-live="polite">
+<p id="headline">14 posts, 36 rails, 220 pickets</p>
+<p id="sub">96 ft of fence in 12 sections after taking out 1 gate.</p>
+<h2 style="margin:0;font-size:1rem">Shopping list</h2>
+<table><tbody id="list"><tr><th scope="row">4x4 posts, 8 ft long<small>set about 2 ft deep</small></th><td>14</td></tr><tr><th scope="row">2x4 rails<small>3 per section</small></th><td>36</td></tr><tr><th scope="row">Pickets<small>includes 5% extra; gate pickets not included</small></th><td>220</td></tr><tr><th scope="row">50 lb concrete mix bags<small>10 in holes</small></th><td>35</td></tr><tr><th scope="row">Gate kits or hardware<small>priced separately</small></th><td>1</td></tr></tbody></table>
+<p id="cost">Estimated cost at the prices in the form: <b>$1,332 materials, without gates, screws or labor</b></p>
+<p id="warn">In cold areas posts should go below the frost line, which can be deeper than shown. Call 811 before digging.</p>
+<div class="actions no-print"><button type="button" id="copy">Copy list</button><button type="button" id="print">Print</button></div>
+</section>
+</div>
+<figure id="diagram"><svg viewBox="0 0 360 220" role="img" aria-label="Fence section 6 ft high with posts every 8 ft" xmlns="http://www.w3.org/2000/svg"><path class="grid" d="M20 170h320"/><path class="side" d="M54 40h12v160h-12z"/><path class="side" d="M174 40h12v160h-12z"/><path class="side" d="M294 40h12v160h-12z"/><path class="face" d="M68 52h10v112h-10z"/><path class="face" d="M81.5 52h10v112h-10z"/><path class="face" d="M95 52h10v112h-10z"/><path class="face" d="M108.5 52h10v112h-10z"/><path class="face" d="M122 52h10v112h-10z"/><path class="face" d="M135.5 52h10v112h-10z"/><path class="face" d="M149 52h10v112h-10z"/><path class="face" d="M162.5 52h10v112h-10z"/><path class="face" d="M176 52h10v112h-10z"/><path class="face" d="M189.5 52h10v112h-10z"/><path class="face" d="M203 52h10v112h-10z"/><path class="face" d="M216.5 52h10v112h-10z"/><path class="face" d="M230 52h10v112h-10z"/><path class="face" d="M243.5 52h10v112h-10z"/><path class="face" d="M257 52h10v112h-10z"/><path class="face" d="M270.5 52h10v112h-10z"/><path class="face" d="M284 52h10v112h-10z"/><path class="grid" d="M60 70h240M60 112h240M60 150h240"/><path class="dim" d="M60 25L180 25M60 21v8M180 21v8"/><text x="120" y="18" text-anchor="middle">Post spacing 8 ft</text><path class="dim" d="M325 52L325 170M321 52h8M321 170h8"/><text transform="translate(345 110) rotate(90)" text-anchor="middle">6 ft</text><text x="180" y="215" text-anchor="middle">2 ft in the ground</text></svg></figure>
+<h2>How to measure</h2>
+<ol><li>Measure the full fence line along the ground, including where gates go.</li><li>Count the gates and their opening width.</li><li>Use a gap of 0 for a privacy fence, or 1.5 to 3 in for a picket look.</li><li>If the line has corners, calculate each straight side separately for the closest count.</li></ol>
+<h2>The formula</h2>
+<p>Sections = (length − gate openings) ÷ post spacing, rounded up. Posts = sections + 1 + one extra per gate. Pickets = fence length in inches ÷ (picket width + gap). Concrete = hole volume minus the post.</p>
+<h2>Materials for common fence lengths (6 ft privacy, 8 ft spacing, 1 gate)</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Size</th><th scope="col">Posts / rails / pickets</th><th scope="col">50 lb bags</th></tr></thead><tbody><tr><th scope="row"><a href="/fence-calculator?run=50" rel="nofollow">50 ft</a></th><td>8 / 18 / 106</td><td>20</td></tr><tr><th scope="row"><a href="/fence-calculator?run=100" rel="nofollow">100 ft</a></th><td>14 / 36 / 220</td><td>35</td></tr><tr><th scope="row"><a href="/fence-calculator?run=150" rel="nofollow">150 ft</a></th><td>21 / 57 / 335</td><td>52</td></tr><tr><th scope="row"><a href="/fence-calculator?run=200" rel="nofollow">200 ft</a></th><td>27 / 75 / 450</td><td>67</td></tr><tr><th scope="row"><a href="/fence-calculator?run=300" rel="nofollow">300 ft</a></th><td>39 / 111 / 679</td><td>96</td></tr></tbody></table></div>
+<h2>Questions and answers</h2>
+<h3>How far apart should fence posts be?</h3><p>8 ft is common because rails are sold in that length. Windy sites and heavy boards often call for 6 ft.</p>
+<h3>How deep should fence posts go?</h3><p>A common rule is one third of the height above ground, and below the frost line in cold areas.</p>
+<h3>How many pickets per 8 ft section?</h3><p>With 5.5 in pickets and no gap, an 8 ft section takes about 18 pickets. With a 2 in gap it takes about 13.</p>
+<h3>Does the cost include installation?</h3><p>No. It is materials only, using the prices you enter. Gates, fasteners, stain, permits and labor are extra.</p>
+<div class="no-print"><h2>Related calculators</h2>
+<ul class="cards"><li><a href="/concrete-calculator">Concrete calculator<span>Yards and bags for slabs, footings and post holes</span></a></li><li><a href="/paint-calculator">Paint calculator<span>Gallons, primer and tape for a room</span></a></li><li><a href="/mulch-calculator">Mulch calculator<span>Bags or cubic yards for beds and tree rings</span></a></li></ul></div>
+</main>
+<footer>
+<p>Home Project Calculators by <a href="https://kradexo.com/">Kradexo</a>. Results are estimates: check product labels and local building rules before you buy or build.</p>
+<p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://kradexo.com/contact">Contact</a></p>
+</footer>
+<script type="module" src="/app.js?v=ffb30890"></script>
+</body>
+</html>

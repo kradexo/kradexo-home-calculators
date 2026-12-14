@@ -81,7 +81,7 @@ ${jsonld}
 </div></header>
 <main>
 <a class="back" href="${BASE}"><span aria-hidden="true">←</span> Back to Home projects</a>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span aria-current="page">${esc(byId[id].nav)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span>${GROUPS.find(([, ids]) => ids.includes(id))[0]}</span> / <span aria-current="page">${esc(byId[id].nav)}</span></nav>
 ${main}
 </main>
 <footer class="site-footer focus">

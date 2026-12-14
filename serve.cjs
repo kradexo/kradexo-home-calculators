@@ -22,7 +22,7 @@ http
     let status = 200
     if (!isFile(file) || path.basename(file) === '_headers') {
       status = 404
-      file = path.join(root, '404.html')
+      return res.writeHead(404).end('Not found')
     }
     res.writeHead(status, { 'Content-Type': (types[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8', 'Cache-Control': 'no-store' })
     fs.createReadStream(file).pipe(res)

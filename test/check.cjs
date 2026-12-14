@@ -3,7 +3,8 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright')
-const BASE = process.env.BASE || 'http://localhost:8790'
+const BASE = (process.env.BASE || 'http://localhost:8790') + '/tools/calculators'
+const ORIGIN = new URL(BASE).origin
 
 ;(async () => {
   const { run } = await import('../src/calcs.js')
@@ -33,8 +34,8 @@ const BASE = process.env.BASE || 'http://localhost:8790'
   page.on('console', (m) => m.type() === 'error' && errors.push(page.url() + ' ' + m.text()))
   page.on('pageerror', (e) => errors.push(page.url() + ' ' + e.message))
   const links = new Set()
-  for (const slug of ['', ...PAGES.map((p) => p.slug), 'about', 'privacy', 'terms']) {
-    const res = await page.goto(`${BASE}/${slug}`)
+  for (const slug of ['', ...PAGES.map((p) => p.slug)]) {
+    const res = await page.goto(slug ? `${BASE}/${slug}` : BASE)
     assert.equal(res.status(), 200, slug)
     const info = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -58,9 +59,13 @@ const BASE = process.env.BASE || 'http://localhost:8790'
     await first.fill('')
     assert.equal(await page.textContent('#headline'), 'Check your numbers', slug)
   }
-  for (const l of links) assert.equal((await page.request.get(BASE + l)).status(), 200, 'broken link ' + l)
-  assert.equal((await page.goto(`${BASE}/nope`)).status(), 404)
-  errors.splice(0, errors.length, ...errors.filter((e) => !e.includes('/nope')))
+  // /, /about, /privacy, /terms and /contact belong to the main site
+  const mine = [...links].filter((l) => l.startsWith('/tools/'))
+  assert.ok(mine.length >= 11)
+  for (const l of mine) assert.equal((await page.request.get(ORIGIN + l)).status(), 200, 'broken link ' + l)
+  const redirects = fs.readFileSync(path.join(__dirname, '..', 'public', '_redirects'), 'utf8')
+  for (const old of ['/', ...PAGES.map((p) => '/' + p.slug), '/about', '/privacy', '/terms'])
+    assert.ok(redirects.split('\n').some((r) => r.startsWith(old + ' https://kradexo.com/') && r.endsWith(' 301')), 'no redirect for ' + old)
   await page.goto(`${BASE}/concrete-calculator?length=20&width=20`)
   assert.equal(await page.inputValue('#f-length'), '20')
   await page.selectOption('#f-shape', 'round')
@@ -78,7 +83,7 @@ const BASE = process.env.BASE || 'http://localhost:8790'
     await page.screenshot({ path: path.join(shots, p.slug + '.png'), fullPage: false })
     await page.locator('#diagram').screenshot({ path: path.join(shots, p.slug + '-diagram.png') })
   }
-  await page.goto(BASE + '/')
+  await page.goto(BASE)
   await page.screenshot({ path: path.join(shots, 'home.png') })
   await browser.close()
   console.log('All checks passed')

@@ -48,6 +48,8 @@ const ICONS = {
   boardAndBatten: 'M3 3h18v18H3zM8 3v18M12 3v18M16 3v18',
 }
 
+const THEME = "(function(){var d=document.documentElement,p;try{p=localStorage.getItem('kx-theme')}catch(e){}p=p==='light'||p==='dark'?p:'system';d.dataset.themePref=p;d.dataset.theme=p!=='system'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()"
+
 function shell({ url, title, desc, main, crumb = '', jsonld = '', script = false }) {
   return `<!doctype html>
 <html lang="en">
@@ -65,6 +67,7 @@ function shell({ url, title, desc, main, crumb = '', jsonld = '', script = false
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:image" content="${SITE}${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<script>${THEME}</script>
 <link rel="stylesheet" href="/chrome.css">
 <style>${css}</style>
 ${jsonld}
@@ -74,6 +77,7 @@ ${jsonld}
 <a class="site-logo" href="/" aria-label="Kradexo home">${LOGO}<span>Kradexo</span></a>
 <a class="navlink" href="/tools">All tools</a>
 <button type="button" class="site-search" data-search aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<details class="theme"><summary aria-label="Theme"><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg></summary><div class="site-menu">${['light', 'dark', 'system'].map((t) => `<button type="button" data-theme-set="${t}" aria-pressed="false">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></details>
 </div></header>
 <main>
 <a class="back" href="${BASE}"><span aria-hidden="true">←</span> Back to Home projects</a>

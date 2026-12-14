@@ -1,4 +1,4 @@
-import { CALCS, run } from './calcs.js?v=793e6e19'
+import { CALCS, run } from './calcs.js?v=de5d0cc5'
 
 const form = document.querySelector('form[data-calc]')
 if (form) {
@@ -31,7 +31,7 @@ if (form) {
     const text = r ? r.headline : 'Check your numbers'
     // Result badle to halka sa animation
     if (headline.textContent !== text && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-      headline.animate([{ opacity: 0.3, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 250)
+      headline.animate([{ opacity: 0.2, transform: 'translateY(10px) scale(.96)', color: '#12b5d6' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' })
     headline.textContent = text
     document.getElementById('sub').textContent = r ? r.sub : 'Every visible measurement needs a value that makes sense.'
     document.getElementById('list').innerHTML = r

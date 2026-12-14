@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright')
-const BASE = (process.env.BASE || 'http://localhost:8790') + '/tools/calculators'
+const BASE = (process.env.BASE || 'http://localhost:8790') + '/tools/home'
 const ORIGIN = new URL(BASE).origin
 
 ;(async () => {

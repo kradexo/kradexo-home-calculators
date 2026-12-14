@@ -31,7 +31,12 @@ const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]))
 const cards = (ids) =>
   `<ul class="cards">${ids.map((id) => `<li><a href="${BASE}/${byId[id].slug}">${esc(byId[id].nav)} calculator<span>${esc(byId[id].card)}</span></a></li>`).join('')}</ul>`
 
-function shell({ url, title, desc, main, jsonld = '', script = false, noindex = false }) {
+// Header aur footer main site (components/Layout.tsx) jaise hi rakho
+const LOGO = '<svg width="30" height="30" viewBox="596 484 408 398" aria-hidden="true"><path fill="#F59E0B" d="M603 490 L742 590 L866 683 L735 770 L603 876 L706 748 L750 684 L706 620 Z"/><path fill="#12B5D6" d="M601 537 L641 560 L641 790 L601 828 Z"/><path fill="none" stroke="#12B5D6" stroke-width="36" d="M972 506 L808 506 L672 686 L830 846 L972 846 M900 548 L900 596 L852 636 M852 722 L900 722 L958 790"/></svg>'
+
+const TOPICS = `<a href="${BASE}">Home projects</a><a href="https://jsonformatter.kradexo.com/">Developer tools</a>`
+
+function shell({ url, title, desc, main, crumb = '', jsonld = '', script = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -39,7 +44,7 @@ function shell({ url, title, desc, main, jsonld = '', script = false, noindex = 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${url}">`}
+<link rel="canonical" href="${SITE}${url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Home Project Calculators by Kradexo">
@@ -48,25 +53,40 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:image" content="${SITE}${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/chrome.css">
 <style>${css}</style>
 ${jsonld}
 </head>
 <body>
-<header>
-<a class="logo" href="${BASE}">Project<span>Calc</span></a>
-<nav aria-label="Main"><a href="${BASE}">All calculators</a><a href="/">Kradexo</a></nav>
-</header>
+<header class="site-header"><div class="site-bar">
+<a class="site-logo" href="/" aria-label="Kradexo home">${LOGO}<span>Kradexo</span></a>
+<details><summary>Tools</summary><div class="site-menu">${TOPICS}<a href="/tools">All tools</a></div></details>
+<a class="navlink wide" href="/about">About</a>
+<button type="button" class="site-search" data-search aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search tools</span><kbd>Ctrl K</kbd></button>
+</div></header>
 <main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span aria-current="page">${esc(crumb)}</span></nav>
 ${main}
 </main>
-<footer>
-<p>Home Project Calculators by <a href="/">Kradexo</a>. Results are estimates: check product labels and local building rules before you buy or build.</p>
-<p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></p>
-</footer>
+<footer class="site-footer"><div class="site-foot">
+<div><a class="site-logo" href="/">${LOGO}<span>Kradexo</span></a><p>Free, private tools that run in your browser.</p></div>
+<div class="site-cols">
+<div><h4>Tools</h4>${TOPICS}<a href="/tools">All tools</a></div>
+<div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
+<div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
+</div></div><div class="site-copy">&copy; 2026 Kradexo</div></footer>
+<script src="/header.js" defer></script>
 ${script ? `<script type="module" src="${BASE}/app.js?v=${version}"></script>` : ''}
 </body>
 </html>
 `
+}
+
+const GROUPS = [['concrete', 'gravel', 'pavers', 'mulch', 'fence', 'retainingWall'], ['paint', 'flooring', 'baseboard', 'boardAndBatten']]
+// Same group ke agle teen calculators
+const sameGroup = (id) => {
+  const g = GROUPS.find((x) => x.includes(id))
+  return [1, 2, 3].map((n) => g[(g.indexOf(id) + n) % g.length])
 }
 
 function field(f) {
@@ -122,31 +142,18 @@ ${calc.inputs.filter((f) => f.type === 'price').map(field).join('\n')}
 <div class="scroll"><table><thead><tr><th scope="col">Size</th>${p.sizeCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
 <h2>Questions and answers</h2>
 ${p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
-<div class="no-print"><h2>Related calculators</h2>
-${cards(p.related)}</div>`
+<div class="no-print"><h2>Related tools</h2>
+${cards(sameGroup(p.id))}</div>`
   const jsonld = ld([
     { '@type': 'WebApplication', name: p.h1, url: `${SITE}${BASE}/${p.slug}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Kradexo', url: 'https://kradexo.com/' } },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Calculators', item: SITE + BASE }, { '@type': 'ListItem', position: 2, name: p.h1, item: `${SITE}${BASE}/${p.slug}` }] },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['Tools', SITE + '/tools'], ['Home projects', SITE + BASE], [p.h1, `${SITE}${BASE}/${p.slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ])
-  write(`${p.slug}.html`, shell({ url: `${BASE}/${p.slug}`, title: p.title, desc: p.desc, main, jsonld, script: true }))
+  write(`${p.slug}.html`, shell({ url: `${BASE}/${p.slug}`, title: p.title, desc: p.desc, main, crumb: p.nav, jsonld, script: true }))
 }
 
 PAGES.forEach(calcPage)
 
-// Sirf home wale calculators /tools/home/ mein. Doosri type (EMI, BMI) /tools/calculators/ mein jayegi.
-writeFileSync(join(pub, 'tools', 'home.html'), shell({
-  url: BASE,
-  title: 'Home Project Calculators: Materials, Bags and Cost',
-  desc: 'Free calculators for concrete, gravel, pavers, mulch, fences, paint, flooring and more, with shopping lists and diagrams.',
-  main: `<h1>Home project calculators</h1>
-<p class="lead">Measure once, buy the right amount. Each calculator gives you a shopping list, a diagram and a cost estimate from your own prices. Free, no sign-up.</p>
-<h2>Outdoor</h2>
-${cards(['concrete', 'gravel', 'pavers', 'mulch', 'fence', 'retainingWall'])}
-<h2>Indoor</h2>
-${cards(['paint', 'flooring', 'baseboard', 'boardAndBatten'])}
-<h2>How these calculators work</h2>
-<p>You enter measurements in feet and inches (meters work too). The page works out the area or volume, adds a waste allowance you can change, and rounds up to whole bags, boards or boxes, because that is how stores sell them. The formula is written on every calculator so you can check the math yourself.</p>`,
-}))
+// Hub page /tools/home ab main site mein hai (app/tools/home/page.tsx)
 
 
 // calc.kradexo.com: every old address moves for good. First match wins; query strings are kept.

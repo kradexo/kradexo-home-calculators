@@ -27,7 +27,12 @@ if (form) {
     }
     const r = run(id, raw, units)
     out.classList.toggle('empty', !r)
-    document.getElementById('headline').textContent = r ? r.headline : 'Check your numbers'
+    const headline = document.getElementById('headline')
+    const text = r ? r.headline : 'Check your numbers'
+    // Result badle to halka sa animation
+    if (headline.textContent !== text && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      headline.animate([{ opacity: 0.3, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 250)
+    headline.textContent = text
     document.getElementById('sub').textContent = r ? r.sub : 'Every visible measurement needs a value that makes sense.'
     document.getElementById('list').innerHTML = r
       ? r.items.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}${c ? `<small>${esc(c)}</small>` : ''}</th><td>${esc(b)}</td></tr>`).join('')

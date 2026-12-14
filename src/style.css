@@ -48,4 +48,22 @@ svg text{fill:var(--ink);font:13px system-ui,sans-serif}
 .cards a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700}
 .cards span{display:block;font-weight:400;color:var(--soft);font-size:.9rem}
 @media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
-@media print{@media (max-width:600px){
+@media print{.crumbs,.no-print,.back{display:none}.tool{display:block}}
+/* focus layout: tool beech mein, poora dhyan usi par */
+main{max-width:980px}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:.92rem;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 12px;transition:border-color .2s,background-color .2s,transform .1s}
+.back:hover{border-color:var(--accent);background:var(--result)}.back:active{transform:scale(.96)}
+.crumbs{text-align:center;margin-top:8px}
+.hd{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px}.hd h1{margin:0;font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.02em}
+.hd-icon{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--result);color:var(--accent);animation:pop-in .5s cubic-bezier(.2,1.4,.4,1) both}
+.hd-icon svg{display:block}
+.hd ~ .lead{text-align:center;max-width:620px;margin:0 auto 22px}
+.panel{box-shadow:0 10px 30px rgba(15,27,45,.07);animation:rise .45s ease-out both}
+.panel+.panel{animation-delay:.08s}
+input,select{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(18,181,214,.18)}
+button{transition:filter .2s,transform .1s}button:hover{filter:brightness(1.08)}button:active{transform:scale(.96)}
+.cards a{transition:transform .2s,border-color .2s,box-shadow .2s}
+.cards a:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(15,27,45,.08)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop-in{from{opacity:0;transform:scale(.6)}}

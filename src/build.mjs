@@ -34,7 +34,19 @@ const cards = (ids) =>
 // Header aur footer main site (components/Layout.tsx) jaise hi rakho
 const LOGO = '<svg width="30" height="30" viewBox="596 484 408 398" aria-hidden="true"><path fill="#F59E0B" d="M603 490 L742 590 L866 683 L735 770 L603 876 L706 748 L750 684 L706 620 Z"/><path fill="#12B5D6" d="M601 537 L641 560 L641 790 L601 828 Z"/><path fill="none" stroke="#12B5D6" stroke-width="36" d="M972 506 L808 506 L672 686 L830 846 L972 846 M900 548 L900 596 L852 636 M852 722 L900 722 L958 790"/></svg>'
 
-const TOPICS = `<a href="${BASE}">Home projects</a><a href="https://jsonformatter.kradexo.com/">Developer tools</a>`
+// Har calculator ka apna icon (website components/Icons.tsx se)
+const ICONS = {
+  concrete: 'M3 9l9-4 9 4-9 4zM3 9v5l9 4 9-4V9M12 13v5',
+  gravel: 'M4 18l2-5 5 1 1 4zM12 18l2-6 5 2 1 4zM8 11l2-5 5 1 1 4-4 1z',
+  pavers: 'M3 4h8v7H3zM13 4h8v7h-8zM7 13h10v7H7zM3 13h2v7H3zM19 13h2v7h-2z',
+  mulch: 'M5 19C5 9 11 5 20 4c0 10-5 15-13 15M5 20c2-5 5-8 10-11',
+  fence: 'M5 21V7l2-3 2 3v14M15 21V7l2-3 2 3v14M3 10h18M3 16h18',
+  retainingWall: 'M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v5M15 10v4.5M9 14.5V19',
+  paint: 'M4 4h13v5H4zM17 6h3v6h-8v3M11 15h2v6h-2z',
+  flooring: 'M3 4h18v16H3zM3 9h18M3 15h18M9 4v5M15 9v6M9 15v5',
+  baseboard: 'M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2',
+  boardAndBatten: 'M3 3h18v18H3zM8 3v18M12 3v18M16 3v18',
+}
 
 function shell({ url, title, desc, main, crumb = '', jsonld = '', script = false }) {
   return `<!doctype html>
@@ -58,23 +70,21 @@ function shell({ url, title, desc, main, crumb = '', jsonld = '', script = false
 ${jsonld}
 </head>
 <body>
-<header class="site-header"><div class="site-bar">
+<header class="site-header focus"><div class="site-bar">
 <a class="site-logo" href="/" aria-label="Kradexo home">${LOGO}<span>Kradexo</span></a>
-<details><summary>Tools</summary><div class="site-menu">${TOPICS}<a href="/tools">All tools</a></div></details>
-<a class="navlink wide" href="/about">About</a>
-<button type="button" class="site-search" data-search aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search tools</span><kbd>Ctrl K</kbd></button>
+<a class="navlink" href="/tools">All tools</a>
+<button type="button" class="site-search" data-search aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </div></header>
 <main>
+<a class="back" href="${BASE}"><span aria-hidden="true">←</span> Back to Home projects</a>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span aria-current="page">${esc(crumb)}</span></nav>
 ${main}
 </main>
-<footer class="site-footer"><div class="site-foot">
-<div><a class="site-logo" href="/">${LOGO}<span>Kradexo</span></a><p>Free, private tools that run in your browser.</p></div>
-<div class="site-cols">
-<div><h4>Tools</h4>${TOPICS}<a href="/tools">All tools</a></div>
-<div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
-<div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
-</div></div><div class="site-copy">&copy; 2026 Kradexo</div></footer>
+<footer class="site-footer focus">
+<p>Results are estimates: check product labels and local building rules before you buy or build.</p>
+<p><a href="/tools">All tools</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
+<p>&copy; 2026 Kradexo</p>
+</footer>
 <script src="/header.js" defer></script>
 ${script ? `<script type="module" src="${BASE}/app.js?v=${version}"></script>` : ''}
 </body>
@@ -111,7 +121,8 @@ function calcPage(p) {
     return `<tr><th scope="row"><a href="${BASE}/${p.slug}?${esc(query)}" rel="nofollow">${esc(s.label)}</a></th>${p.sizeCells(res).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`
   })
   const shown = (f) => !f.show || Object.entries(f.show).every(([k, v]) => calc.inputs.find((i) => i.id === k).value === v)
-  const main = `<h1>${esc(p.h1)}</h1>
+  const main = `<div class="hd"><span class="hd-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[p.id]}"/></svg></span>
+<h1>${esc(p.h1)}</h1></div>
 <p class="lead">${esc(p.intro)}</p>
 <div class="tool">
 <section class="panel" aria-label="Your measurements">

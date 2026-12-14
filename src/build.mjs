@@ -133,17 +133,19 @@ ${cards(p.related)}</div>`
 
 PAGES.forEach(calcPage)
 
+// Naya group (Finance, Health) yahan nayi <h2> heading hai, URL mein folder nahi.
 writeFileSync(join(pub, 'tools', 'calculators.html'), shell({
   url: BASE,
-  title: 'Home Project Calculators: Materials, Bags and Cost',
+  title: 'Free Calculators for Home Projects | Kradexo',
   desc: 'Free calculators for concrete, gravel, pavers, mulch, fences, paint, flooring and more, with shopping lists and diagrams.',
-  main: `<h1>Home project calculators</h1>
+  main: `<h1>Calculators</h1>
 <p class="lead">Measure once, buy the right amount. Each calculator gives you a shopping list, a diagram and a cost estimate from your own prices. Free, no sign-up.</p>
-<h2>Outdoor</h2>
+<h2>Home &amp; construction</h2>
+<h3>Outdoor</h3>
 ${cards(['concrete', 'gravel', 'pavers', 'mulch', 'fence', 'retainingWall'])}
-<h2>Indoor</h2>
+<h3>Indoor</h3>
 ${cards(['paint', 'flooring', 'baseboard', 'boardAndBatten'])}
-<h2>How these calculators work</h2>
+<h2>How the home calculators work</h2>
 <p>You enter measurements in feet and inches (meters work too). The page works out the area or volume, adds a waste allowance you can change, and rounds up to whole bags, boards or boxes, because that is how stores sell them. The formula is written on every calculator so you can check the math yourself.</p>`,
 }))
 

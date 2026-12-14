@@ -28,8 +28,6 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const ld = (graph) =>
   `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`
 const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]))
-const cards = (ids) =>
-  `<ul class="cards">${ids.map((id) => `<li><a href="${BASE}/${byId[id].slug}">${esc(byId[id].nav)} calculator<span>${esc(byId[id].card)}</span></a></li>`).join('')}</ul>`
 
 // Header aur footer main site (components/Layout.tsx) jaise hi rakho
 const LOGO = '<svg width="30" height="30" viewBox="596 484 408 398" aria-hidden="true"><path fill="#F59E0B" d="M603 490 L742 590 L866 683 L735 770 L603 876 L706 748 L750 684 L706 620 Z"/><path fill="#12B5D6" d="M601 537 L641 560 L641 790 L601 828 Z"/><path fill="none" stroke="#12B5D6" stroke-width="36" d="M972 506 L808 506 L672 686 L830 846 L972 846 M900 548 L900 596 L852 636 M852 722 L900 722 L958 790"/></svg>'
@@ -50,7 +48,9 @@ const ICONS = {
 
 const THEME = "(function(){var d=document.documentElement,p;try{p=localStorage.getItem('kx-theme')}catch(e){}p=p==='light'||p==='dark'?p:'system';d.dataset.themePref=p;d.dataset.theme=p!=='system'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()"
 
-function shell({ url, title, desc, main, crumb = '', jsonld = '', script = false }) {
+const icon = (id, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[id]}"/></svg>`
+
+function shell({ url, title, desc, main, id, jsonld = '', script = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -74,14 +74,14 @@ ${jsonld}
 </head>
 <body>
 <header class="site-header focus"><div class="site-bar">
-<a class="site-logo" href="/" aria-label="Kradexo home">${LOGO}<span>Kradexo</span></a>
-<a class="navlink" href="/tools">All tools</a>
+<a class="site-logo brand" href="/" aria-label="Kradexo home">${LOGO}<span>Kradexo</span></a>
+<span class="tool-name"><span aria-hidden="true">/</span> ${esc(byId[id].nav)} Calculator</span>
 <button type="button" class="site-search" data-search aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 <details class="theme"><summary aria-label="Theme"><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg></summary><div class="site-menu">${['light', 'dark', 'system'].map((t) => `<button type="button" data-theme-set="${t}" aria-pressed="false">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></details>
 </div></header>
 <main>
 <a class="back" href="${BASE}"><span aria-hidden="true">←</span> Back to Home projects</a>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span aria-current="page">${esc(crumb)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span aria-current="page">${esc(byId[id].nav)}</span></nav>
 ${main}
 </main>
 <footer class="site-footer focus">
@@ -96,12 +96,15 @@ ${script ? `<script type="module" src="${BASE}/app.js?v=${version}"></script>` :
 `
 }
 
-const GROUPS = [['concrete', 'gravel', 'pavers', 'mulch', 'fence', 'retainingWall'], ['paint', 'flooring', 'baseboard', 'boardAndBatten']]
-// Same group ke agle teen calculators
-const sameGroup = (id) => {
-  const g = GROUPS.find((x) => x.includes(id))
-  return [1, 2, 3].map((n) => g[(g.indexOf(id) + n) % g.length])
-}
+// Website (lib/site.ts) wale hi group
+const GROUPS = [['Outdoor', ['concrete', 'gravel', 'pavers', 'mulch', 'fence', 'retainingWall']], ['Indoor', ['paint', 'flooring', 'baseboard', 'boardAndBatten']]]
+
+// Side mein "aur tools": asli links, abhi wala highlight
+const more = (current) => `<nav class="more no-print" aria-label="More home tools">
+<h2>More home tools</h2>
+${GROUPS.map(([group, ids]) => `<div class="more-group"><p>${group}</p><ul>${ids.map((id) => `<li><a href="${BASE}/${byId[id].slug}"${id === current ? ' aria-current="page"' : ''}>${icon(id, 18)}<span>${esc(byId[id].nav)} calculator</span></a></li>`).join('')}</ul></div>`).join('')}
+<a class="more-all" href="/tools">All tools →</a>
+</nav>`
 
 function field(f) {
   const id = `f-${f.id}`
@@ -125,9 +128,11 @@ function calcPage(p) {
     return `<tr><th scope="row"><a href="${BASE}/${p.slug}?${esc(query)}" rel="nofollow">${esc(s.label)}</a></th>${p.sizeCells(res).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`
   })
   const shown = (f) => !f.show || Object.entries(f.show).every(([k, v]) => calc.inputs.find((i) => i.id === k).value === v)
-  const main = `<div class="hd"><span class="hd-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[p.id]}"/></svg></span>
+  const main = `<div class="hd"><span class="hd-icon">${icon(p.id, 28)}</span>
 <h1>${esc(p.h1)}</h1></div>
 <p class="lead">${esc(p.intro)}</p>
+<ul class="badges"><li>Free</li><li>No sign-up</li><li>Instant results</li></ul>
+<div class="shell">
 <div class="tool">
 <section class="panel" aria-label="Your measurements">
 <form data-calc="${p.id}">
@@ -148,6 +153,8 @@ ${calc.inputs.filter((f) => f.type === 'price').map(field).join('\n')}
 <div class="actions no-print"><button type="button" id="copy">Copy list</button><button type="button" id="print">Print</button></div>
 </section>
 </div>
+${more(p.id)}
+<article>
 <figure id="diagram">${r.diagram}</figure>
 <h2>How to measure</h2>
 <ol>${p.measure.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -157,13 +164,13 @@ ${calc.inputs.filter((f) => f.type === 'price').map(field).join('\n')}
 <div class="scroll"><table><thead><tr><th scope="col">Size</th>${p.sizeCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
 <h2>Questions and answers</h2>
 ${p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
-<div class="no-print"><h2>Related tools</h2>
-${cards(sameGroup(p.id))}</div>`
+</article>
+</div>`
   const jsonld = ld([
     { '@type': 'WebApplication', name: p.h1, url: `${SITE}${BASE}/${p.slug}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Kradexo', url: 'https://kradexo.com/' } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['Tools', SITE + '/tools'], ['Home projects', SITE + BASE], [p.h1, `${SITE}${BASE}/${p.slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ])
-  write(`${p.slug}.html`, shell({ url: `${BASE}/${p.slug}`, title: p.title, desc: p.desc, main, crumb: p.nav, jsonld, script: true }))
+  write(`${p.slug}.html`, shell({ url: `${BASE}/${p.slug}`, title: p.title, desc: p.desc, main, id: p.id, jsonld, script: true }))
 }
 
 PAGES.forEach(calcPage)

@@ -43,13 +43,10 @@ svg .grid{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}
 svg .dim{fill:none;stroke:var(--accent);stroke-width:1.5}
 svg text{fill:var(--ink);font:13px system-ui,sans-serif}
 .scroll{overflow-x:auto}
-.cards{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.cards a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700}
-.cards span{display:block;font-weight:400;color:var(--soft);font-size:.9rem}
 @media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
 @media print{.crumbs,.no-print,.back{display:none}.tool{display:block}}
 /* focus layout: tool beech mein, poora dhyan usi par */
-main{max-width:980px}
+main{max-width:1240px}
 .back{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:.92rem;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 12px;transition:border-color .2s,background-color .2s,transform .1s}
 .back:hover{border-color:var(--accent);background:var(--result)}.back:active{transform:scale(.96)}
 .crumbs{text-align:center;margin-top:8px}
@@ -62,12 +59,9 @@ main{max-width:980px}
 input,select{transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(18,181,214,.18)}
 button{transition:filter .2s,transform .1s}button:hover{filter:brightness(1.08)}button:active{transform:scale(.96)}
-.cards a{transition:transform .2s,border-color .2s,box-shadow .2s}
-.cards a:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(15,27,45,.08)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes pop-in{from{opacity:0;transform:scale(.6)}}
 /* theme aur polish */
-body{background:radial-gradient(900px 380px at 15% -60px,rgba(18,181,214,.16),transparent),radial-gradient(800px 340px at 90% -40px,rgba(245,158,11,.12),transparent),var(--bg);background-repeat:no-repeat}
 .panel{border-radius:18px;box-shadow:var(--shadow);animation-name:lift}
 #result{position:relative;background:linear-gradient(160deg,var(--result),var(--card) 130%);border-color:transparent}
 #result::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,var(--cyan),transparent 40%,transparent 60%,var(--orange));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -79,8 +73,33 @@ button.site-search{background:var(--card);color:var(--muted);border:1px solid va
 .site-menu button{background:none;color:var(--ink);font-weight:500}
 .site-menu button:hover{background:var(--accent-soft)}
 .site-menu button[aria-pressed=true]{color:var(--accent);font-weight:700}
-.hd-icon{box-shadow:var(--shadow);animation:pop-in .5s cubic-bezier(.2,1.4,.4,1) both,bob 5s ease-in-out .6s infinite}
-.cards a{position:relative;color:var(--ink);border-radius:14px;background:radial-gradient(220px circle at var(--mx,-200px) var(--my,-200px),rgba(18,181,214,.18),transparent 70%),var(--card)}
-.cards a:hover{box-shadow:var(--shadow)}
-@keyframes bob{50%{transform:translateY(-6px)}}
+.hd-icon{box-shadow:var(--shadow);animation:pop-in .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes lift{from{transform:translateY(14px)}}
+/* header: logo + tool ka naam */
+.site-logo.brand{margin-right:0}
+.tool-name{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--ink)}
+.tool-name span{color:var(--muted);font-weight:400;margin:0 4px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:0 0 22px}
+.badges li{font-size:.8rem;font-weight:600;color:var(--soft);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:2px 12px}
+.badges li::before{content:"✓ ";color:var(--accent)}
+.hd ~ .lead{margin-bottom:12px}
+/* tool beech mein, "aur tools" side mein */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 208px;grid-template-areas:"tool more" "text more";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
+.shell>.tool{grid-area:tool}.shell>article{grid-area:text;min-width:0}
+.more{grid-area:more;position:sticky;top:72px;min-width:0;border-left:1px solid var(--line);padding-left:14px;font-size:.9rem}
+.more h2{margin:0 0 6px;font-size:.95rem}
+.more-group p{margin:10px 0 2px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--soft)}
+.more ul{list-style:none;margin:0;padding:0}
+.more li a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;color:var(--ink);text-decoration:none;transition:background-color .2s,color .2s}
+.more li a svg{flex:none;width:18px;height:18px;margin:0;color:var(--soft)}
+.more li a:hover{background:var(--accent-soft);color:var(--accent)}
+.more li a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.more li a[aria-current] svg{color:var(--accent)}
+.more-all{display:inline-block;margin-top:10px;font-weight:600;text-decoration:none}
+@media (max-width:1079px){
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"tool" "more" "text";grid-template-rows:auto}
+  .more{position:static;border:0;padding:0;margin-top:20px}
+  .more-group ul{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .more li{flex:none}.more li a{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;white-space:nowrap}
+}
+@media (max-width:600px){.site-logo.brand span{display:none}}

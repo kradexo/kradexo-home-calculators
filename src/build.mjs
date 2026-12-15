@@ -1,4 +1,4 @@
-// Writes the pages for kradexo.com/tools/home. Run: node src/build.mjs
+// Writes the pages for kradexo.com/home. Run: node src/build.mjs
 // public/tools/ is copied into the main site's public/tools/. public/_redirects moves calc.kradexo.com.
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -8,10 +8,10 @@ import { CALCS, run } from './calcs.js'
 import { PAGES } from './pages.mjs'
 
 const SITE = 'https://kradexo.com'
-const BASE = '/tools/home'
+const BASE = '/home'
 const src = dirname(fileURLToPath(import.meta.url))
 const pub = join(src, '..', 'public')
-const out = join(pub, 'tools', 'home') // the hub sits beside this folder, as tools/home.html
+const out = join(pub, 'home') // the hub sits beside this folder, as home.html
 rmSync(pub, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 
@@ -81,7 +81,7 @@ ${jsonld}
 </div></header>
 <main>
 <a class="back" href="${BASE}"><span aria-hidden="true">←</span> Back to Home projects</a>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / <a href="${BASE}">Home projects</a> / <span>${GROUPS.find(([, ids]) => ids.includes(id))[0]}</span> / <span aria-current="page">${esc(byId[id].nav)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="${BASE}">Home projects</a> / <span>${GROUPS.find(([, ids]) => ids.includes(id))[0]}</span> / <span aria-current="page">${esc(byId[id].nav)}</span></nav>
 ${main}
 </main>
 <footer class="site-footer focus">
@@ -168,14 +168,14 @@ ${p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </div>`
   const jsonld = ld([
     { '@type': 'WebApplication', name: p.h1, url: `${SITE}${BASE}/${p.slug}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Kradexo', url: 'https://kradexo.com/' } },
-    { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['Tools', SITE + '/tools'], ['Home projects', SITE + BASE], [p.h1, `${SITE}${BASE}/${p.slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['Home projects', SITE + BASE], [p.h1, `${SITE}${BASE}/${p.slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ])
   write(`${p.slug}.html`, shell({ url: `${BASE}/${p.slug}`, title: p.title, desc: p.desc, main, id: p.id, jsonld, script: true }))
 }
 
 PAGES.forEach(calcPage)
 
-// Hub page /tools/home ab main site mein hai (app/tools/home/page.tsx)
+// Hub page /home ab main site mein hai (app/[topic]/page.tsx)
 
 
 // calc.kradexo.com: every old address moves for good. First match wins; query strings are kept.
@@ -185,8 +185,9 @@ writeFileSync(join(pub, '_redirects'), [
   ...PAGES.map((p) => to('/' + p.slug, `${BASE}/${p.slug}`)),
   ...['about', 'privacy', 'terms'].map((n) => to('/' + n, '/' + n)),
   to('/sitemap.xml', '/sitemap.xml'),
+  to('/tools/home/*', '/home/:splat'),
   to('/tools/*', '/tools/:splat'),
   to('/*', `${BASE}/:splat`),
 ].join('\n') + '\n')
-console.log(`Built ${PAGES.length + 1} pages into public/tools/ and public/_redirects`)
+console.log(`Built ${PAGES.length + 1} pages into public/home/ and public/_redirects`)
 console.log([BASE, ...PAGES.map((p) => `${BASE}/${p.slug}`)].map((u) => SITE + u).join('\n'))
